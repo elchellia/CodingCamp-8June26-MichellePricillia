@@ -1,0 +1,527 @@
+/* ============================================================
+   Expense & Budget Visualizer — styles.css
+   Light mode (default) + .dark-mode overrides
+   Requirements: 2.4, 8.4, 8.5, 10.4
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   CSS Custom Properties — light mode defaults
+   ------------------------------------------------------------ */
+:root {
+  --bg-primary:      #ffffff;
+  --bg-secondary:    #f5f5f5;
+  --bg-input:        #ffffff;
+  --bg-button:       #4a90e2;
+  --bg-button-hover: #357abd;
+  --bg-header:       #f0f0f0;
+  --bg-card:         #fafafa;
+
+  --text-primary:    #222222;
+  --text-secondary:  #555555;
+  --text-button:     #ffffff;
+  --text-placeholder:#888888;
+
+  --border-color:    #cccccc;
+  --border-focus:    #4a90e2;
+
+  --error-color:     #d32f2f;
+  --error-bg:        #fff5f5;
+
+  --balance-color:   #2e7d32;
+
+  --shadow:          0 2px 6px rgba(0, 0, 0, 0.08);
+
+  --transition-speed: 80ms;
+}
+
+/* ------------------------------------------------------------
+   Reset / base
+   ------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ------------------------------------------------------------
+   Body — light mode
+   ------------------------------------------------------------ */
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  min-height: 100vh;
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease;
+}
+
+/* ------------------------------------------------------------
+   Header
+   ------------------------------------------------------------ */
+header {
+  background-color: var(--bg-header);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.875rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: var(--shadow);
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+
+/* ------------------------------------------------------------
+   Headings
+   ------------------------------------------------------------ */
+h1 {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  transition: color var(--transition-speed) ease;
+}
+
+h2 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+  transition: color var(--transition-speed) ease;
+}
+
+/* ------------------------------------------------------------
+   Main layout
+   ------------------------------------------------------------ */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+/* Sections get a card-like appearance */
+main > section {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow);
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+
+/* ------------------------------------------------------------
+   Balance display
+   ------------------------------------------------------------ */
+#balance-display {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--balance-color);
+  letter-spacing: 0.01em;
+  transition: color var(--transition-speed) ease;
+}
+
+/* ------------------------------------------------------------
+   Form groups
+   ------------------------------------------------------------ */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.form-group:last-of-type {
+  margin-bottom: 0;
+}
+
+/* ------------------------------------------------------------
+   Labels
+   ------------------------------------------------------------ */
+label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color var(--transition-speed) ease;
+}
+
+/* ------------------------------------------------------------
+   Inputs & Selects
+   ------------------------------------------------------------ */
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  font-size: 1rem;
+  font-family: inherit;
+  color: var(--text-primary);
+  background-color: var(--bg-input);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  outline: none;
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease,
+    box-shadow       var(--transition-speed) ease;
+}
+
+input[type="text"]:focus,
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.2);
+}
+
+input::placeholder {
+  color: var(--text-placeholder);
+}
+
+/* ------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------ */
+button {
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-family: inherit;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 6px;
+  background-color: var(--bg-button);
+  color: var(--text-button);
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease,
+    box-shadow       var(--transition-speed) ease;
+}
+
+button:hover {
+  background-color: var(--bg-button-hover);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--border-focus);
+  outline-offset: 2px;
+}
+
+/* Theme toggle button in the header */
+#theme-toggle {
+  background-color: transparent;
+  color: var(--text-primary);
+  border: 2px solid var(--border-color);
+  padding: 0.375rem 0.875rem;
+  font-size: 0.85rem;
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+
+#theme-toggle:hover {
+  background-color: var(--bg-secondary);
+}
+
+/* "Add Category" secondary action button */
+#add-category-btn {
+  align-self: flex-start;
+  margin-top: 0.25rem;
+  background-color: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+
+#add-category-btn:hover {
+  background-color: var(--border-color);
+}
+
+/* Primary submit button */
+#transaction-form > button[type="submit"] {
+  width: 100%;
+  margin-top: 0.75rem;
+  padding: 0.625rem;
+  font-size: 1rem;
+}
+
+/* ------------------------------------------------------------
+   Error messages  (Req 1.4–1.7, 6.4–6.6)
+   ------------------------------------------------------------ */
+.error-message {
+  display: block;
+  color: var(--error-color);
+  background-color: transparent;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-top: 0.2rem;
+  min-height: 1em; /* reserves space so layout doesn't jump */
+  transition: color var(--transition-speed) ease;
+}
+
+/* Hide when empty (no text content) */
+.error-message:empty {
+  display: none;
+}
+
+/* ------------------------------------------------------------
+   Sort control section
+   ------------------------------------------------------------ */
+section[aria-label="Sort Transactions"] {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.875rem 1.5rem;
+}
+
+section[aria-label="Sort Transactions"] label {
+  white-space: nowrap;
+  margin-bottom: 0;
+}
+
+#sort-control {
+  flex: 1;
+  max-width: 260px;
+}
+
+/* ------------------------------------------------------------
+   Transaction list  (Req 2.4 — vertically scrollable)
+   ------------------------------------------------------------ */
+#transaction-list {
+  max-height: 340px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  /* Smooth scrollbar on WebKit */
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-color) transparent;
+  transition: background-color var(--transition-speed) ease;
+}
+
+#transaction-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+#transaction-list::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#transaction-list::-webkit-scrollbar-thumb {
+  background-color: var(--border-color);
+  border-radius: 3px;
+}
+
+/* Individual transaction rows */
+.transaction-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.875rem;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition:
+    background-color var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+
+.transaction-item:hover {
+  border-color: var(--border-focus);
+}
+
+/* Transaction item text parts */
+.transaction-name {
+  flex: 1;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color var(--transition-speed) ease;
+}
+
+.transaction-category {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  background-color: var(--border-color);
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    color            var(--transition-speed) ease,
+    background-color var(--transition-speed) ease;
+}
+
+.transaction-amount {
+  font-weight: 700;
+  color: var(--balance-color);
+  white-space: nowrap;
+  transition: color var(--transition-speed) ease;
+}
+
+/* Delete button inside each row */
+.transaction-item button {
+  background-color: transparent;
+  color: var(--error-color);
+  border: 1px solid var(--error-color);
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition:
+    background-color var(--transition-speed) ease,
+    color            var(--transition-speed) ease,
+    border-color     var(--transition-speed) ease;
+}
+
+.transaction-item button:hover {
+  background-color: var(--error-color);
+  color: #ffffff;
+}
+
+/* Empty-state message */
+#empty-state {
+  color: var(--text-secondary);
+  font-style: italic;
+  padding: 0.5rem 0;
+  transition: color var(--transition-speed) ease;
+}
+
+/* ------------------------------------------------------------
+   Pie chart section
+   ------------------------------------------------------------ */
+section[aria-label="Spending Chart"] {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+#pie-chart {
+  max-width: 320px;
+  max-height: 320px;
+  width: 100%;
+  /* Hidden by default; renderChart() reveals it when transactions exist (Req 5.4) */
+  display: none;
+  transition: opacity var(--transition-speed) ease;
+}
+
+#chart-placeholder {
+  color: var(--text-secondary);
+  font-style: italic;
+  transition: color var(--transition-speed) ease;
+}
+
+/* ============================================================
+   DARK MODE — applied when <body> has class "dark-mode"
+   (Req 8.4: bg #1a1a2e, text #e0e0e0)
+   ============================================================ */
+body.dark-mode {
+  --bg-primary:      #1a1a2e;
+  --bg-secondary:    #16213e;
+  --bg-input:        #0f3460;
+  --bg-button:       #e94560;
+  --bg-button-hover: #c73652;
+  --bg-header:       #16213e;
+  --bg-card:         #16213e;
+
+  --text-primary:    #e0e0e0;
+  --text-secondary:  #a0a0b8;
+  --text-button:     #ffffff;
+  --text-placeholder:#6a6a8a;
+
+  --border-color:    #2a2a4e;
+  --border-focus:    #e94560;
+
+  --error-color:     #ff6b6b;
+  --error-bg:        #2a1a1a;
+
+  --balance-color:   #4dd87e;
+
+  --shadow:          0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Dark mode: override #theme-toggle hover specifically */
+body.dark-mode #theme-toggle:hover {
+  background-color: #2a2a4e;
+}
+
+/* Dark mode: override "Add Category" button */
+body.dark-mode #add-category-btn:hover {
+  background-color: #2a2a4e;
+}
+
+/* Dark mode: inputs/selects need explicit background since
+   browsers may override CSS variables on native controls */
+body.dark-mode input[type="text"],
+body.dark-mode input[type="number"],
+body.dark-mode select {
+  background-color: #0f3460;
+  color: #e0e0e0;
+  border-color: #2a2a4e;
+  color-scheme: dark;
+}
+
+body.dark-mode input::placeholder {
+  color: #6a6a8a;
+}
+
+/* Dark mode: transaction category pill */
+body.dark-mode .transaction-category {
+  background-color: #2a2a4e;
+}
+
+/* Dark mode: scrollbar */
+body.dark-mode #transaction-list {
+  scrollbar-color: #2a2a4e transparent;
+}
+
+body.dark-mode #transaction-list::-webkit-scrollbar-thumb {
+  background-color: #2a2a4e;
+}
+
+/* ============================================================
+   Responsive — narrow screens
+   ============================================================ */
+@media (max-width: 480px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  #balance-display {
+    font-size: 1.5rem;
+  }
+
+  #transaction-list {
+    max-height: 240px;
+  }
+
+  section[aria-label="Sort Transactions"] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  #sort-control {
+    max-width: 100%;
+    width: 100%;
+  }
+}

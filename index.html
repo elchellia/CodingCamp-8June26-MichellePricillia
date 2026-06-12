@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Expense &amp; Budget Visualizer</title>
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Expense &amp; Budget Visualizer</h1>
+      <button id="theme-toggle" aria-label="Switch to dark mode">Switch to dark mode</button>
+    </header>
+
+    <main>
+      <!-- Balance Display -->
+      <section aria-label="Balance">
+        <h2>Total Balance</h2>
+        <p id="balance-display">$0.00</p>
+      </section>
+
+      <!-- Input Form -->
+      <section aria-label="Add Transaction">
+        <h2>Add Transaction</h2>
+        <form id="transaction-form" novalidate>
+          <div class="form-group">
+            <label for="item-name">Item Name</label>
+            <input
+              type="text"
+              id="item-name"
+              name="item-name"
+              maxlength="100"
+              placeholder="Enter item name"
+              autocomplete="off"
+            />
+            <span id="name-error" class="error-message" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="amount">Amount ($)</label>
+            <input
+              type="number"
+              id="amount"
+              name="amount"
+              min="0.01"
+              step="0.01"
+              placeholder="0.00"
+            />
+            <span id="amount-error" class="error-message" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+              <option value="">-- Select a category --</option>
+              <option value="Food">Food</option>
+              <option value="Transport">Transport</option>
+              <option value="Fun">Fun</option>
+            </select>
+            <span id="category-error" class="error-message" role="alert"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="custom-category">Add Custom Category</label>
+            <input
+              type="text"
+              id="custom-category"
+              name="custom-category"
+              maxlength="50"
+              placeholder="Enter custom category name"
+              autocomplete="off"
+            />
+            <span id="custom-category-error" class="error-message" role="alert"></span>
+            <button type="button" id="add-category-btn">Add Category</button>
+          </div>
+
+          <button type="submit">Add Transaction</button>
+        </form>
+      </section>
+
+      <!-- Sort Control -->
+      <section aria-label="Sort Transactions">
+        <label for="sort-control">Sort by:</label>
+        <select id="sort-control">
+          <option value="amount-asc">Amount (ascending)</option>
+          <option value="category-az">Category (A–Z)</option>
+        </select>
+      </section>
+
+      <!-- Transaction List -->
+      <section aria-label="Transaction List">
+        <h2>Transactions</h2>
+        <div id="transaction-list">
+          <p id="empty-state">No transactions yet</p>
+        </div>
+      </section>
+
+      <!-- Pie Chart -->
+      <section aria-label="Spending Chart">
+        <h2>Spending by Category</h2>
+        <canvas id="pie-chart"></canvas>
+        <p id="chart-placeholder">No data to display</p>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
